@@ -129,7 +129,7 @@ defmodule ExNlp.Snowball.French do
   defp handle_step1_suffix(word, suffix, r1_start, r2_start, rv_start) do
     cond do
       suffix == "eaux" ->
-        {String.slice(word, 0..-2//-1), true, false}
+        {String.slice(word, 0..-2//1), true, false}
 
       suffix in ["euse", "euses"] and in_region?(word, r2_start, suffix) ->
         {String.slice(word, 0, String.length(word) - String.length(suffix)), true, false}
@@ -209,16 +209,16 @@ defmodule ExNlp.Snowball.French do
 
     cond do
       String.ends_with?(word, "iv") and in_region?(word, r2_start, "iv") ->
-        stem = String.slice(word, 0..-3//-1)
+        stem = String.slice(word, 0..-3//1)
         if String.ends_with?(stem, "at") and in_region?(stem, r2_start, "at") do
-          String.slice(stem, 0..-3//-1)
+          String.slice(stem, 0..-3//1)
         else
           stem
         end
 
       String.ends_with?(word, "eus") ->
         if in_region?(word, r2_start, "eus") do
-          String.slice(word, 0..-4//-1)
+          String.slice(word, 0..-4//1)
         else
           if in_region?(word, r1_start, "eus") do
             String.replace_suffix(word, "eus", "eux")
@@ -229,11 +229,11 @@ defmodule ExNlp.Snowball.French do
 
       String.ends_with?(word, ["abl", "iqU"]) and
           (in_region?(word, r2_start, "abl") or in_region?(word, r2_start, "iqU")) ->
-        String.slice(word, 0..-4//-1)
+        String.slice(word, 0..-4//1)
 
       String.ends_with?(word, ["ièr", "Ièr"]) and
           (in_region?(word, rv_start, "ièr") or in_region?(word, rv_start, "Ièr")) ->
-        String.slice(word, 0..-4//-1) <> "i"
+        String.slice(word, 0..-4//1) <> "i"
 
       true ->
         word
@@ -243,7 +243,7 @@ defmodule ExNlp.Snowball.French do
   defp handle_ateur_suffix(word, r2_start) do
     if String.ends_with?(word, "ic") do
       if in_region?(word, r2_start, "ic") do
-        String.slice(word, 0..-3//-1)
+        String.slice(word, 0..-3//1)
       else
         String.replace_suffix(word, "ic", "iqU")
       end
@@ -256,20 +256,20 @@ defmodule ExNlp.Snowball.French do
     cond do
       String.ends_with?(word, "abil") ->
         if in_region?(word, r2_start, "abil") do
-          String.slice(word, 0..-5//-1)
+          String.slice(word, 0..-5//1)
         else
           String.replace_suffix(word, "abil", "abl")
         end
 
       String.ends_with?(word, "ic") ->
         if in_region?(word, r2_start, "ic") do
-          String.slice(word, 0..-3//-1)
+          String.slice(word, 0..-3//1)
         else
           String.replace_suffix(word, "ic", "iqU")
         end
 
       String.ends_with?(word, "iv") and in_region?(word, r2_start, "iv") ->
-        String.slice(word, 0..-3//-1)
+        String.slice(word, 0..-3//1)
 
       true ->
         word
@@ -278,11 +278,11 @@ defmodule ExNlp.Snowball.French do
 
   defp handle_if_suffix(word, r2_start) do
     if String.ends_with?(word, "at") and in_region?(word, r2_start, "at") do
-      stem = String.slice(word, 0..-3//-1)
+      stem = String.slice(word, 0..-3//1)
 
       if String.ends_with?(stem, "ic") do
         if in_region?(stem, r2_start, "ic") do
-          String.slice(stem, 0..-3//-1)
+          String.slice(stem, 0..-3//1)
         else
           String.replace_suffix(stem, "ic", "iqU")
         end
@@ -337,7 +337,7 @@ defmodule ExNlp.Snowball.French do
         if String.ends_with?(acc, suffix) and in_region?(acc, rv_start, suffix) do
           cond do
             suffix == "ions" and in_region?(acc, r2_start, "ions") ->
-              {:halt, {String.slice(acc, 0..-5//-1), true}}
+              {:halt, {String.slice(acc, 0..-5//1), true}}
 
             suffix in ["eraIent", "erions", "èrent", "erais", "erait", "eriez", "erons", "eront",
                        "erai", "eras", "erez", "ées", "era", "iez", "ée", "és", "er", "ez", "é"] ->
@@ -346,7 +346,7 @@ defmodule ExNlp.Snowball.French do
             suffix in ["assions", "assent", "assiez", "aIent", "antes", "asses", "âmes", "âtes",
                        "ante", "ants", "asse", "ais", "ait", "ant", "ât", "ai", "as", "a"] ->
               stem = String.slice(acc, 0, String.length(acc) - String.length(suffix))
-              stem = if String.ends_with?(stem, "e"), do: String.slice(stem, 0..-2//-1), else: stem
+              stem = if String.ends_with?(stem, "e"), do: String.slice(stem, 0..-2//1), else: stem
               {:halt, {stem, true}}
 
             true ->
@@ -380,7 +380,7 @@ defmodule ExNlp.Snowball.French do
       if String.length(word) >= 2 and String.ends_with?(word, "s") do
         char_before = String.at(word, -2)
         if char_before not in ["a", "i", "o", "u", "è", "s"] do
-          String.slice(word, 0..-2//-1)
+          String.slice(word, 0..-2//1)
         else
           word
         end
@@ -397,7 +397,7 @@ defmodule ExNlp.Snowball.French do
             suffix == "ion" and in_region?(acc, r2_start, "ion") and String.length(acc) >= 4 ->
               char_before = String.at(acc, -4)
               if char_before in ["s", "t"] do
-                String.slice(acc, 0..-4//-1)
+                String.slice(acc, 0..-4//1)
               else
                 acc
               end
@@ -406,10 +406,10 @@ defmodule ExNlp.Snowball.French do
               String.replace_suffix(acc, suffix, "i")
 
             suffix == "e" ->
-              String.slice(acc, 0..-2//-1)
+              String.slice(acc, 0..-2//1)
 
-            suffix == "ë" and String.length(acc) >= 3 and String.slice(acc, -3..-2//-1) == "gu" ->
-              String.slice(acc, 0..-2//-1)
+            suffix == "ë" and String.length(acc) >= 3 and String.slice(acc, -3..-2//1) == "gu" ->
+              String.slice(acc, 0..-2//1)
 
             true ->
               acc
@@ -425,7 +425,7 @@ defmodule ExNlp.Snowball.French do
   # Step 5: Undouble
   defp step5(word) do
     if String.ends_with?(word, ["enn", "onn", "ett", "ell", "eill"]) do
-      String.slice(word, 0..-2//-1)
+      String.slice(word, 0..-2//1)
     else
       word
     end

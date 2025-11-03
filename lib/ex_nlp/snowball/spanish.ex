@@ -89,7 +89,7 @@ defmodule ExNlp.Snowball.Spanish do
     result = Enum.reduce_while(step1_suffixes, {word, false}, fn suffix, {acc, _success} ->
       cond do
         suffix == "amente" and String.ends_with?(acc, suffix) and String.length(acc) - 6 >= r1_start ->
-          stem = String.slice(acc, 0..-7//-1)
+          stem = String.slice(acc, 0..-7//1)
           stem = handle_amente_suffix(stem, r2_start)
           {:halt, {stem, true}}
 
@@ -109,15 +109,15 @@ defmodule ExNlp.Snowball.Spanish do
   defp handle_amente_suffix(word, r2_start) do
     cond do
       String.ends_with?(word, "iv") and String.length(word) - 2 >= r2_start ->
-        stem = String.slice(word, 0..-3//-1)
+        stem = String.slice(word, 0..-3//1)
         if String.ends_with?(stem, "at") and String.length(stem) - 2 >= r2_start do
-          String.slice(stem, 0..-3//-1)
+          String.slice(stem, 0..-3//1)
         else
           stem
         end
 
       String.ends_with?(word, ["os", "ic", "ad"]) and String.length(word) - 2 >= r2_start ->
-        String.slice(word, 0..-3//-1)
+        String.slice(word, 0..-3//1)
 
       true ->
         word
@@ -130,7 +130,7 @@ defmodule ExNlp.Snowball.Spanish do
     cond do
       suffix in ["adora", "ador", "ación", "adoras", "adores", "aciones", "ante", "antes", "ancia", "ancias"] ->
         if String.ends_with?(stem, "ic") and String.length(stem) - 2 >= r2_start do
-          String.slice(stem, 0..-3//-1)
+          String.slice(stem, 0..-3//1)
         else
           stem
         end
@@ -146,7 +146,7 @@ defmodule ExNlp.Snowball.Spanish do
 
       suffix == "mente" ->
         if String.ends_with?(stem, ["ante", "able", "ible"]) and String.length(stem) - 4 >= r2_start do
-          String.slice(stem, 0..-5//-1)
+          String.slice(stem, 0..-5//1)
         else
           stem
         end
@@ -166,7 +166,7 @@ defmodule ExNlp.Snowball.Spanish do
 
       suffix in ["ivo", "iva", "ivos", "ivas"] ->
         if String.ends_with?(stem, "at") and String.length(stem) - 2 >= r2_start do
-          String.slice(stem, 0..-3//-1)
+          String.slice(stem, 0..-3//1)
         else
           stem
         end
@@ -215,7 +215,7 @@ defmodule ExNlp.Snowball.Spanish do
 
         # Special handling for "gu" before certain suffixes
         stem = if suffix in ["en", "es", "éis", "emos"] and String.ends_with?(stem, "gu") do
-          String.slice(stem, 0..-2//-1) <> "g"
+          String.slice(stem, 0..-2//1) <> "g"
         else
           stem
         end
@@ -238,7 +238,7 @@ defmodule ExNlp.Snowball.Spanish do
         # Special handling for 'e' and 'é'
         stem = if suffix in ["e", "é"] and String.ends_with?(stem, "gu") and
                   String.length(stem) - 1 >= rv_start do
-          String.slice(stem, 0..-2//-1) <> "g"
+          String.slice(stem, 0..-2//1) <> "g"
         else
           stem
         end
